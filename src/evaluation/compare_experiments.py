@@ -48,18 +48,21 @@ def build_comparison_table(results_df: pd.DataFrame) -> pd.DataFrame:
         return results_df
 
     display_columns = [
-        "experiment_name",
-        "model_type",
-        "n_hash_features",
-        "nrows",
-        "train_samples",
-        "valid_samples",
-        "click_rate",
-        "auc",
-        "logloss",
-        "model_path",
-        "timestamp",
-    ]
+    "experiment_name",
+    "model_type",
+    "n_hash_features",
+    "enable_feature_engineering",
+    "min_category_freq",
+    "cross_pairs",
+    "nrows",
+    "train_samples",
+    "valid_samples",
+    "click_rate",
+    "auc",
+    "logloss",
+    "model_path",
+    "timestamp",
+    ] 
 
     available_columns = [
         col for col in display_columns if col in results_df.columns

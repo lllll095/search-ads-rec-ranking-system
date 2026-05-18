@@ -9,9 +9,18 @@ from sklearn.feature_extraction import FeatureHasher
 
 from src.data.preprocess_criteo import get_feature_columns
 from src.features.hash_features import CategoricalToDictTransformer
+from src.features.feature_engineering import (
+    CTRFeatureEngineer,
+    get_cross_feature_names,
+)
 
 
-def build_lr_hashing_baseline(n_hash_features: int = 2 ** 18):
+def build_lr_hashing_baseline(
+    n_hash_features: int = 2 ** 18,
+    enable_feature_engineering: bool = False,
+    min_category_freq: int = 1,
+    cross_pairs=None,
+):
     """
     Build a Logistic Regression baseline with feature hashing.
 
@@ -21,16 +30,16 @@ def build_lr_hashing_baseline(n_hash_features: int = 2 ** 18):
     Categorical features:
         categorical values -> feature tokens -> hashing trick
 
-    Model:
-        Logistic Regression
-
-    Parameters
-    ----------
-    n_hash_features:
-        The dimensionality of the hashed categorical feature space.
-        Typical values: 2^18, 2^20, 2^22.
+    Optional feature engineering:
+        rare category filtering + crossed categorical features
     """
     numeric_cols, categorical_cols = get_feature_columns()
+    cross_pairs = cross_pairs or []
+
+    if enable_feature_engineering:
+        categorical_input_cols = categorical_cols + get_cross_feature_names(cross_pairs)
+    else:
+        categorical_input_cols = categorical_cols
 
     numeric_pipeline = Pipeline(
         steps=[
@@ -57,7 +66,7 @@ def build_lr_hashing_baseline(n_hash_features: int = 2 ** 18):
     preprocessor = ColumnTransformer(
         transformers=[
             ("num", numeric_pipeline, numeric_cols),
-            ("cat_hash", categorical_pipeline, categorical_cols),
+            ("cat_hash", categorical_pipeline, categorical_input_cols),
         ],
         sparse_threshold=0.3,
     )
@@ -69,11 +78,28 @@ def build_lr_hashing_baseline(n_hash_features: int = 2 ** 18):
         verbose=0,
     )
 
-    pipeline = Pipeline(
-        steps=[
+    steps = []
+
+    if enable_feature_engineering:
+        steps.append(
+            (
+                "feature_engineer",
+                CTRFeatureEngineer(
+                    numeric_cols=numeric_cols,
+                    categorical_cols=categorical_cols,
+                    min_category_freq=min_category_freq,
+                    cross_pairs=cross_pairs,
+                ),
+            )
+        )
+
+    steps.extend(
+        [
             ("preprocessor", preprocessor),
             ("model", model),
         ]
     )
+
+    pipeline = Pipeline(steps=steps)
 
     return pipeline
