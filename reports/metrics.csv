@@ -1,0 +1,5 @@
+experiment_name,model_type,n_hash_features,nrows,valid_ratio,train_samples,valid_samples,num_numeric_features,num_categorical_features,click_rate,auc,logloss,data_path,model_path,timestamp
+lr_onehot,onehot,,,0.2,4000,1000,13,26,0.3342,0.5260604916293539,0.9206461020041868,data/raw/criteo_sample.txt,reports/lr_onehot_baseline.joblib,2026-05-18 19:53:34
+lr_hash_4096,hashing,4096.0,,0.2,4000,1000,13,26,0.3342,0.5321788854722986,0.8486134932322955,data/raw/criteo_sample.txt,reports/lr_hashing_4096.joblib,2026-05-18 19:53:50
+lr_hash_65536,hashing,65536.0,,0.2,4000,1000,13,26,0.3342,0.5255480030929133,0.9171740739428556,data/raw/criteo_sample.txt,reports/lr_hashing_65536.joblib,2026-05-18 19:53:59
+lr_hash_262144,hashing,262144.0,,0.2,4000,1000,13,26,0.3342,0.5252962543381705,0.9229773472860786,data/raw/criteo_sample.txt,reports/lr_hashing_262144.joblib,2026-05-18 19:54:08
