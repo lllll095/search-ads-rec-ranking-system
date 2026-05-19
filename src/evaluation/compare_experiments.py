@@ -51,6 +51,9 @@ def build_comparison_table(results_df: pd.DataFrame) -> pd.DataFrame:
     "experiment_name",
     "model_type",
     "n_hash_features",
+    "embed_dim",
+    "hidden_dims",
+    "dropout",
     "enable_feature_engineering",
     "min_category_freq",
     "cross_pairs",
@@ -60,9 +63,13 @@ def build_comparison_table(results_df: pd.DataFrame) -> pd.DataFrame:
     "click_rate",
     "auc",
     "logloss",
+    "epochs",
+    "batch_size",
+    "learning_rate",
+    "weight_decay",
     "model_path",
     "timestamp",
-    ] 
+    ]
 
     available_columns = [
         col for col in display_columns if col in results_df.columns
