@@ -61,7 +61,7 @@ def build_lr_baseline(
     )
 
     model = LogisticRegression(
-        max_iter=300,
+        max_iter=800,
         solver="saga",
         n_jobs=-1,
         verbose=0,

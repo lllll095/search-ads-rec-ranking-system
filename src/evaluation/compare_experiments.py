@@ -124,6 +124,20 @@ def parse_args():
         help="Path to save the Markdown comparison report.",
     )
 
+    parser.add_argument(
+    "--data_keyword",
+    type=str,
+    default=None,
+    help="Only keep experiments whose data_path contains this keyword.",
+    )
+
+    parser.add_argument(
+    "--min_nrows",
+    type=int,
+    default=None,
+    help="Only keep experiments with nrows >= this value.",
+    )
+
     return parser.parse_args()
 
 
@@ -131,6 +145,23 @@ def main():
     args = parse_args()
 
     results_df = load_experiment_results(args.metrics_path)
+
+    if args.data_keyword is not None and "data_path" in results_df.columns:
+        results_df = results_df[
+            results_df["data_path"].astype(str).str.contains(
+                args.data_keyword,
+                case=False,
+                na=False,
+                )
+        ]
+
+    if args.min_nrows is not None and "nrows" in results_df.columns:
+        results_df["nrows"] = pd.to_numeric(
+            results_df["nrows"],
+            errors="coerce",
+        )
+
+        results_df = results_df[results_df["nrows"] >= args.min_nrows]
 
     if results_df.empty:
         print(f"No experiment results found at: {args.metrics_path}")
