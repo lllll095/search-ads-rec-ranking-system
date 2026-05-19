@@ -1,0 +1,32 @@
+{
+  "top_k": 3,
+  "candidates": [
+    {
+      "candidate_id": "ad_001",
+      "I1": 10,
+      "I2": 5,
+      "I3": 1,
+      "C1": "abc",
+      "C2": "mobile",
+      "C3": "x1"
+    },
+    {
+      "candidate_id": "ad_002",
+      "I1": 1,
+      "I2": 0,
+      "I3": 3,
+      "C1": "def",
+      "C2": "pc",
+      "C3": "x2"
+    },
+    {
+      "candidate_id": "ad_003",
+      "I1": 100,
+      "I2": 20,
+      "I3": 7,
+      "C1": "ghi",
+      "C2": "mobile",
+      "C3": "x3"
+    }
+  ]
+}

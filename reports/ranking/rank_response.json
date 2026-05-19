@@ -1,0 +1,57 @@
+{
+  "model_path": "reports/lr_hashing_65536_fe.joblib",
+  "num_candidates": 50,
+  "top_k": 10,
+  "results": [
+    {
+      "rank": 1,
+      "candidate_id": "candidate_13",
+      "predicted_ctr": 0.9073152967876712
+    },
+    {
+      "rank": 2,
+      "candidate_id": "candidate_47",
+      "predicted_ctr": 0.850411580936994
+    },
+    {
+      "rank": 3,
+      "candidate_id": "candidate_26",
+      "predicted_ctr": 0.7942378193268683
+    },
+    {
+      "rank": 4,
+      "candidate_id": "candidate_0",
+      "predicted_ctr": 0.7636438875827622
+    },
+    {
+      "rank": 5,
+      "candidate_id": "candidate_33",
+      "predicted_ctr": 0.7437753194099506
+    },
+    {
+      "rank": 6,
+      "candidate_id": "candidate_22",
+      "predicted_ctr": 0.5935453173022814
+    },
+    {
+      "rank": 7,
+      "candidate_id": "candidate_32",
+      "predicted_ctr": 0.56654098596605
+    },
+    {
+      "rank": 8,
+      "candidate_id": "candidate_10",
+      "predicted_ctr": 0.5641632556013354
+    },
+    {
+      "rank": 9,
+      "candidate_id": "candidate_25",
+      "predicted_ctr": 0.43308423210004815
+    },
+    {
+      "rank": 10,
+      "candidate_id": "candidate_38",
+      "predicted_ctr": 0.369437719624289
+    }
+  ]
+}
